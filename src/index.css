@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   TEMPLE HOME OF QUALITY SNEAKERS — design tokens
+   Midnight charcoal surfaces, cool white product space and
+   electric blue as the single accent.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-obsidian: #101820;
+  --color-ink: #0b1118;
+  --color-graphite: #18242e;
+  --color-smoke: #9aabb9;
+  --color-alabaster: #f4f7fa;
+  --color-bone: #e8edf2;
+  /* Brand blue (#1373C7) for fills; the lighter tint keeps small
+     text and icons readable on charcoal. Darkened slightly from
+     #1479D1 so white/alabaster text on it meets WCAG AA (4.54:1). */
+  --color-electric: #1373c7;
+  --color-champagne: #3f97e0;
+  --color-champagne-soft: #7fbdf0;
+  --color-paid: #10b981;
+
+  --font-display: "Archivo", ui-sans-serif, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian font-body text-alabaster antialiased;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Visible keyboard focus everywhere (utilities such as .field and
+     Button's ring still win where they set their own outline). */
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-electric);
+    color: var(--color-alabaster);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  /* Minimal, editorial scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #24323e;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-electric);
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Glassmorphic surface — hairline edge, deep blur */
+  .glass {
+    background: rgba(244, 247, 250, 0.06);
+    border: 1px solid rgba(244, 247, 250, 0.12);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(16, 24, 32, 0.08);
+    backdrop-filter: blur(18px) saturate(130%);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+  }
+
+  /* Soft blue bloom used behind premium dark sections */
+  .blue-bloom {
+    background: radial-gradient(
+      circle at center,
+      rgba(20, 121, 209, 0.24),
+      transparent 68%
+    );
+  }
+
+  .hairline {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .hairline-dark {
+    border-color: rgba(10, 10, 10, 0.12);
+  }
+
+  /* Film-grain overlay for editorial texture */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: overlay;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] tracking-[0.32em] uppercase text-smoke;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-champagne/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian;
+  }
+}
+
+@layer utilities {
+  .mask-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+
+  .clip-reveal {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Marquee track */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-x 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-fast {
+  animation: marquee-x 18s linear infinite;
+  will-change: transform;
+}
+
+.marquee-paused:hover .animate-marquee,
+.marquee-paused:hover .animate-marquee-fast {
+  animation-play-state: paused;
+}
+
+  .field {
+    @apply w-full rounded-none border border-white/12 bg-white/[0.03] px-4 py-3.5 font-body text-sm text-alabaster placeholder:text-smoke/60 transition-colors duration-300 outline-none focus:border-champagne/60 focus:bg-white/[0.05];
+  }
+
+  .demo-tag {
+    @apply inline-flex items-center gap-2 border border-champagne/35 bg-champagne/10 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.2em] text-champagne;
+  }
+
+.field-light {
+  @apply w-full rounded-none border border-black/12 bg-white/70 px-4 py-3.5 font-body text-sm text-obsidian placeholder:text-black/35 transition-colors duration-300 outline-none focus:border-obsidian/60;
+}
+
+/* Hero morph autoplay progress */
+@keyframes progress-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress {
+  transform-origin: left center;
+  animation: progress-x 4.6s linear forwards;
+}
